@@ -22,6 +22,8 @@ const teacherPending = document.getElementById("teacher-pending");
 let latestRoomState = null;
 let latestRoomSummaries = [];
 const BANGALORE_TIMEZONE = "Asia/Kolkata";
+const KEEPALIVE_INTERVAL_MS = 4 * 60 * 1000;
+let keepaliveTimerId = null;
 
 function formatTime(timestamp) {
   return timestamp ? formatIndianDateTime(timestamp) : "-";
@@ -88,10 +90,30 @@ function renderRoomSummaries(rooms) {
   );
 }
 
+function stopKeepalive() {
+  if (keepaliveTimerId) {
+    window.clearInterval(keepaliveTimerId);
+    keepaliveTimerId = null;
+  }
+}
+
+function startKeepaliveIfNeeded() {
+  stopKeepalive();
+
+  if (!latestRoomState || latestRoomState.status !== "open") {
+    return;
+  }
+
+  keepaliveTimerId = window.setInterval(() => {
+    socket.emit("teacher:keepalive", { roomCode: latestRoomState.code }, () => {});
+  }, KEEPALIVE_INTERVAL_MS);
+}
+
 function renderSelectedRoom(room) {
   latestRoomState = room;
   teacherRoomPanel.classList.remove("hidden");
   renderRoomOptions(latestRoomSummaries);
+  startKeepaliveIfNeeded();
 
   roomCodeEl.textContent = room.code;
   roomStatusText.textContent = statusLabel(room.status);
@@ -239,3 +261,5 @@ socket.on("room:update", (room) => {
     renderSelectedRoom(room);
   }
 });
+
+window.addEventListener("beforeunload", stopKeepalive);

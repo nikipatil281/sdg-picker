@@ -14,6 +14,7 @@ const TEACHER_PASSWORD = "7252";
 const ROOM_CODES = ["SDG101", "SDG102", "SDG103", "SDG104", "SDG105"];
 const STUDENTS_CSV_PATH = path.join(__dirname, "students.csv");
 const SPECIAL_DUPLICATE_SDG_ID = 11;
+const TEACHER_KEEPALIVE_INTERVAL_MS = 4 * 60 * 1000;
 
 const SDGS = [
   { id: 1, title: "No Poverty" },
@@ -395,6 +396,26 @@ io.on("connection", (socket) => {
     room.closedAt = Date.now();
     emitRoomState(room);
     ack?.({ ok: true, room: getRoomState(room) });
+  });
+
+  socket.on("teacher:keepalive", ({ roomCode }, ack) => {
+    if (!socket.data.isTeacher) {
+      ack?.({ ok: false, message: "Professor access required." });
+      return;
+    }
+
+    const room = rooms.get((roomCode || "").toUpperCase());
+    if (!room) {
+      ack?.({ ok: false, message: "Invalid room code." });
+      return;
+    }
+
+    ack?.({
+      ok: true,
+      status: room.status,
+      serverTime: Date.now(),
+      intervalMs: TEACHER_KEEPALIVE_INTERVAL_MS
+    });
   });
 
   socket.on("teacher:reset-room", ({ roomCode }, ack) => {
