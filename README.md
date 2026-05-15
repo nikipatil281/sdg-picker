@@ -33,7 +33,6 @@ This is a basic realtime classroom app for assigning SDG presentation topics usi
 ## Teacher Access
 
 - Open: `http://127.0.0.1:3000/teacher.html`
-- Teacher password: `7252`
 
 After entering the password, the teacher can:
 
@@ -100,7 +99,7 @@ http://127.0.0.1:3000
 
 1. Run `npm start`.
 2. Open the teacher page.
-3. Enter the teacher password: `7252`.
+3. Enter the professor password.
 4. Choose a room like `SDG101`.
 5. Click `View Room`.
 6. Open one or more student tabs/windows.
@@ -156,7 +155,6 @@ Smoke test passed.
 - Room data is in memory only.
 - Restarting the server clears all room state.
 - The `students.csv` parser currently expects a simple CSV with an `ID` column.
-- Teacher password is hardcoded right now as `7252`.
 
 ## Main Files
 
