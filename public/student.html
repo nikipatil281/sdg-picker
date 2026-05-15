@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student | SDG Picker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel panel-wide">
+        <div class="row row-space">
+          <div>
+            <h1>Student</h1>
+            <p class="muted">Use your pre-shared room code to join and wait for the teacher to open the room.</p>
+          </div>
+          <a class="text-link" href="/">Back</a>
+        </div>
+
+        <form id="join-form" class="stack">
+          <label class="field">
+            <span>Room Code</span>
+            <input id="room-code-input" maxlength="6" required />
+          </label>
+          <label class="field">
+            <span>Name</span>
+            <input id="name-input" required />
+          </label>
+          <label class="field">
+            <span>ID Number</span>
+            <input id="student-id-input" required />
+          </label>
+          <button class="button button-primary" type="submit">Join Room</button>
+        </form>
+
+        <div id="student-app" class="hidden stack">
+          <div class="card">
+            <p id="student-room-line" class="label"></p>
+            <p id="student-status" class="status">Waiting for the teacher to open the room.</p>
+          </div>
+
+          <section id="sdg-section" class="hidden">
+            <h2>Pick Your SDG</h2>
+            <div id="sdg-grid" class="sdg-grid"></div>
+          </section>
+
+          <section>
+            <h2>Current Assignments</h2>
+            <div id="student-assignments" class="list empty-box">No assignments yet.</div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/student.js"></script>
+  </body>
+  </html>

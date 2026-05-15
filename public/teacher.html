@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professor | SDG Picker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel panel-wide">
+        <div class="row row-space">
+          <div>
+            <h1>Professor</h1>
+            <p class="muted">Password-protected room control for the fixed SDG rooms.</p>
+          </div>
+          <a class="text-link" href="/">Back</a>
+        </div>
+
+        <form id="teacher-login-form" class="stack">
+          <label class="field">
+            <span>Professor Password</span>
+            <input id="teacher-password-input" type="password" required />
+          </label>
+          <button class="button button-primary" type="submit">Unlock Professor Access</button>
+        </form>
+
+        <div id="teacher-console" class="hidden stack">
+          <section class="stack">
+            <div class="row row-space">
+              <div>
+                <h2>Room Control</h2>
+                <p class="muted">Choose one of the predefined rooms.</p>
+              </div>
+            </div>
+
+            <div class="row room-control-row">
+              <label class="field room-select-field">
+                <span>Room</span>
+                <select id="room-select"></select>
+              </label>
+              <button id="view-room-button" class="button button-primary" type="button">View Room</button>
+              <button id="open-room-button" class="button" type="button">Open Room</button>
+              <button id="close-room-button" class="button" type="button">Close Room</button>
+              <button id="reset-room-button" class="button" type="button">Reset Room</button>
+              <button id="download-csv-button" class="button hidden" type="button">Download CSV</button>
+            </div>
+          </section>
+
+          <section>
+            <h2>All Rooms</h2>
+            <div id="room-summaries" class="list empty-box">No room information yet.</div>
+          </section>
+
+          <section id="teacher-room-panel" class="hidden stack">
+            <div class="card">
+              <p class="label">Selected Room</p>
+              <p id="room-code" class="room-code">------</p>
+              <p id="room-status-text" class="status status-small">Waiting</p>
+            </div>
+
+            <div class="stats-grid">
+              <div class="card">
+                <p class="label">Expected Students</p>
+                <p id="expected-count" class="stat-value">0</p>
+              </div>
+              <div class="card">
+                <p class="label">Joined</p>
+                <p id="joined-count" class="stat-value">0</p>
+              </div>
+              <div class="card">
+                <p class="label">Assigned</p>
+                <p id="assigned-count" class="stat-value">0</p>
+              </div>
+            </div>
+
+            <section>
+              <h2>Assigned Students</h2>
+              <div id="teacher-assignments" class="list empty-box">Assignments will appear here.</div>
+            </section>
+
+            <section>
+              <h2>Yet To Select</h2>
+              <div id="teacher-pending" class="list empty-box">No pending students.</div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/teacher.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,16 @@
+{
+  "name": "sdg-fastest-finger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Realtime SDG selection app for classroom presentations.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node smoke-test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  }
+}
