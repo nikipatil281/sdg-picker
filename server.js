@@ -269,7 +269,9 @@ function broadcastRoomSummaries() {
 function assignRandomToRemaining(room) {
   const roster = loadRoster();
   const expectedStudentIds = getExpectedStudentIds(room, roster);
-  const availableSdgIds = SDGS.filter((sdg) => !room.takenSdgIds.has(sdg.id)).map((sdg) => sdg.id);
+  const availableSdgIds = SDGS.filter(
+    (sdg) => sdg.id !== SPECIAL_DUPLICATE_SDG_ID && !room.takenSdgIds.has(sdg.id)
+  ).map((sdg) => sdg.id);
   const unassignedParticipants = expectedStudentIds
     .map((studentId) => ensureParticipant(room, studentId))
     .filter((participant) => participant.assignedSdgId === null);
@@ -298,6 +300,15 @@ function assignRandomToRemaining(room) {
     const randomSdgId = availableSdgIds.shift() || SDGS[Math.floor(Math.random() * SDGS.length)].id;
     assignSdg(room, participant, randomSdgId, "random");
   }
+}
+
+function assignLateRandomSdg(room, participant) {
+  const availableSdgIds = SDGS.filter((sdg) => !room.takenSdgIds.has(sdg.id)).map((sdg) => sdg.id);
+  const randomSdgId = availableSdgIds.length
+    ? availableSdgIds[Math.floor(Math.random() * availableSdgIds.length)]
+    : SDGS[Math.floor(Math.random() * SDGS.length)].id;
+
+  assignSdg(room, participant, randomSdgId, "late-random");
 }
 
 function resetRoom(room) {
@@ -466,6 +477,10 @@ io.on("connection", (socket) => {
     participant.joinedAt = participant.joinedAt || Date.now();
     participant.connectedSocketId = socket.id;
 
+    if (room.status === "open" && room.takenSdgIds.size >= SDGS.length && participant.assignedSdgId === null) {
+      assignLateRandomSdg(room, participant);
+    }
+
     socket.join(room.code);
     socket.data.roomCode = room.code;
     socket.data.studentId = trimmedStudentId;
@@ -496,6 +511,14 @@ io.on("connection", (socket) => {
 
     if (participant.assignedSdgId !== null) {
       ack?.({ ok: false, message: "You already have an SDG." });
+      return;
+    }
+
+    if (room.takenSdgIds.size >= SDGS.length) {
+      ack?.({
+        ok: false,
+        message: "You are too late. All the SDGs are already taken."
+      });
       return;
     }
 

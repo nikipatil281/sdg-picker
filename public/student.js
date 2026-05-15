@@ -84,9 +84,13 @@ function renderRoom(room) {
     studentStatus.textContent = "You are in the waiting room. The teacher has not opened selection yet.";
     sdgSection.classList.add("hidden");
   } else if (room.status === "open") {
-    studentStatus.textContent = myAssignedSdgId
-      ? `You already got SDG ${myAssignedSdgId}.`
-      : "The room is open. Pick an SDG now.";
+    if (me?.assignmentSource === "late-random" && myAssignedSdgId) {
+      studentStatus.textContent = `You are too late. All the SDGs are taken, so your randomly assigned SDG is ${myAssignedSdgId}.`;
+    } else {
+      studentStatus.textContent = myAssignedSdgId
+        ? `You already got SDG ${myAssignedSdgId}.`
+        : "The room is open. Pick an SDG now.";
+    }
     sdgSection.classList.remove("hidden");
   } else if (room.status === "closed") {
     studentStatus.textContent = myAssignedSdgId
